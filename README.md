@@ -18,9 +18,8 @@ Nadie tiene que editar nada cuando sale un episodio.
 
 - Portada con el episodio más nuevo y botón para escucharlo.
 - Los 6 episodios anteriores.
-- Todos los episodios del feed (hoy son los 50 más recientes) con buscador y filtros por tema.
+- Todos los episodios del feed (361 al 31 de diciembre de 2026) con buscador y filtros por tema.
   Los temas se asignan por palabras clave de la descripción, así que pueden fallar a veces.
-  Los episodios más viejos se enlazan a Spotify.
 - Misión del podcast (texto tomado de la descripción oficial del feed).
 - Sección de Jessica (pendiente: su texto y su foto).
 - Galería de invitados.
@@ -39,7 +38,8 @@ Nadie tiene que editar nada cuando sale un episodio.
 
 ## Publicar en GitHub Pages
 
-1. Sube esta carpeta a un repositorio (por ejemplo `efecto-inspiracion`).
+1. El repositorio debe ser público (Settings → General → Danger Zone → Change visibility),
+   salvo que la cuenta tenga GitHub Pro.
 2. Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
 3. Settings → Actions → General → Workflow permissions: *Read and write*.
 4. Corre la Action una vez a mano para generar `data/episodes.json` desde el feed.

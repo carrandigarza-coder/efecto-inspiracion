@@ -125,11 +125,11 @@ let query = "";
 
 function cardHTML(ep) {
   return `<article class="card">
-    <div class="art">${art(ep, ep.guest)}<button class="playbtn" data-play="${ep.number}" aria-label="Escuchar ${esc(ep.title)}">▶</button></div>
+    <div class="art">${art(ep, ep.guest)}<button class="playbtn" data-play="${ep.id}" aria-label="Escuchar ${esc(ep.title)}">▶</button></div>
     <div class="body">
       <h3>${esc(ep.theme)}</h3>
       ${ep.guest ? `<div class="guest">${esc(ep.guest)}</div>` : ""}
-      <div class="meta">Episodio ${esc(ep.number ?? "")} · ${fmtDate(ep.date)} · ${fmtDur(ep.duration)}</div>
+      <div class="meta">${ep.number ? `Episodio ${esc(ep.number)} · ` : ""}${fmtDate(ep.date)} · ${fmtDur(ep.duration)}</div>
     </div>
   </article>`;
 }
@@ -141,8 +141,8 @@ function renderLatest(ep) {
       <h3>${esc(ep.theme)}</h3>
       ${ep.guest ? `<div class="guest">con ${esc(ep.guest)}</div>` : ""}
       <p class="desc">${esc(ep.summary)}</p>
-      <p class="meta">Episodio ${esc(ep.number ?? "")} · ${fmtDate(ep.date)} · ${fmtDur(ep.duration)}</p>
-      <button class="btn btn-primary" data-play="${ep.number}">▶ Escuchar ahora</button>
+      <p class="meta">${ep.number ? `Episodio ${esc(ep.number)} · ` : ""}${fmtDate(ep.date)} · ${fmtDur(ep.duration)}</p>
+      <button class="btn btn-primary" data-play="${ep.id}">▶ Escuchar ahora</button>
     </div>`;
 }
 
@@ -157,9 +157,9 @@ function renderList() {
   const q = norm(query).trim();
   const items = DATA.episodes.filter((e) =>
     (active === "todos" || e.topics.includes(active)) &&
-    (!q || norm(`${e.title} ${e.summary} ${e.number}`).includes(q)));
+    (!q || norm(`${e.title} ${e.summary} ${e.number ?? ""}`).includes(q)));
   const label = Object.fromEntries(TOPICS.map((t) => [t.id, t.label]));
-  $("list").innerHTML = items.map((ep) => `<li class="row" id="ep-${ep.number}">
+  $("list").innerHTML = items.map((ep) => `<li class="row" id="ep-${ep.id}">
       <div class="art">${art(ep)}</div>
       <div>
         <h3>${esc(ep.theme)}</h3>
@@ -168,8 +168,8 @@ function renderList() {
         ${ep.topics.length ? `<div class="tags">${ep.topics.map((t) => `<span class="tag">${esc(label[t])}</span>`).join("")}</div>` : ""}
       </div>
       <div class="side">
-        <span class="meta">Ep. ${esc(ep.number ?? "")} · ${fmtDate(ep.date)}<br>${fmtDur(ep.duration)}</span>
-        <button class="playbtn" data-play="${ep.number}" aria-label="Escuchar ${esc(ep.title)}">▶</button>
+        <span class="meta">${ep.number ? `Ep. ${esc(ep.number)} · ` : ""}${fmtDate(ep.date)}<br>${fmtDur(ep.duration)}</span>
+        <button class="playbtn" data-play="${ep.id}" aria-label="Escuchar ${esc(ep.title)}">▶</button>
       </div>
     </li>`).join("");
   $("empty").hidden = items.length > 0;
@@ -177,8 +177,8 @@ function renderList() {
 }
 
 function renderGallery() {
-  $("gallery").innerHTML = DATA.episodes.filter((e) => e.guest).map((ep) => `
-    <button class="guest-card" data-play="${ep.number}">
+  $("gallery").innerHTML = DATA.episodes.filter((e) => e.guest).slice(0, 60).map((ep) => `
+    <button class="guest-card" data-play="${ep.id}">
       <div class="art">${art(ep, ep.guest)}</div>
       <div class="body"><strong>${esc(ep.guest)}</strong><span>${esc(ep.theme)}</span></div>
     </button>`).join("");
@@ -209,13 +209,13 @@ let current = null;
 const posKey = (n) => `ei-pos-${n}`;
 
 function play(number, autoplay = true) {
-  const ep = DATA.episodes.find((e) => String(e.number) === String(number));
+  const ep = DATA.episodes.find((e) => String(e.id) === String(number));
   if (!ep) return;
   $("pErr").hidden = true;
-  if (!current || current.number !== ep.number) {
+  if (!current || current.id !== ep.id) {
     current = ep;
     audio.src = ep.audio;
-    const saved = store.get(posKey(ep.number));
+    const saved = store.get(posKey(ep.id));
     audio.dataset.resume = saved && saved < ep.duration - 30 ? saved : 0;
     $("pTitle").textContent = ep.title;
     const holder = $("pImg");
@@ -227,7 +227,7 @@ function play(number, autoplay = true) {
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: ep.title, artist: "Efecto Inspiración", album: "Jessica Garza", artwork: ep.image ? [{ src: ep.image, sizes: "1400x1400" }] : [] });
     }
-    history.replaceState(null, "", "#ep-" + ep.number);
+    history.replaceState(null, "", "#ep-" + ep.id);
     markNow();
   }
   if (autoplay) audio.play().catch(() => showErr());
@@ -239,7 +239,7 @@ function showErr() {
 }
 function markNow() {
   document.querySelectorAll(".row.now").forEach((r) => r.classList.remove("now"));
-  if (current) $("ep-" + current.number)?.classList.add("now");
+  if (current) $("ep-" + current.id)?.classList.add("now");
 }
 function setPlayIcon() {
   const playing = !audio.paused;
@@ -254,7 +254,7 @@ let lastSave = 0;
 audio.addEventListener("timeupdate", () => {
   $("pCur").textContent = clock(audio.currentTime);
   if (!$("pSeek").matches(":active")) $("pSeek").value = Math.floor(audio.currentTime);
-  if (current && Date.now() - lastSave > 5000) { lastSave = Date.now(); store.set(posKey(current.number), Math.floor(audio.currentTime)); }
+  if (current && Date.now() - lastSave > 5000) { lastSave = Date.now(); store.set(posKey(current.id), Math.floor(audio.currentTime)); }
 });
 audio.addEventListener("play", setPlayIcon);
 audio.addEventListener("pause", setPlayIcon);
@@ -322,19 +322,18 @@ $("year").textContent = new Date().getFullYear();
 /* ---------- Arranque ---------- */
 loadEpisodes().then((data) => {
   data.episodes = (data.episodes || []).filter((e) => e.audio).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  data.episodes.forEach((e) => { e.topics = topicsFor(e); });
+  data.episodes.forEach((e, i) => { e.topics = topicsFor(e); e.id = e.number ?? "x" + (data.episodes.length - i); });
   DATA = data;
   const eps = data.episodes;
   if (!eps.length) throw new Error("sin episodios");
   renderLatest(eps[0]);
   $("recentGrid").innerHTML = eps.slice(1, 7).map(cardHTML).join("");
-  const maxN = Math.max(...eps.map((e) => e.number || 0));
-  if (maxN) $("epCount").textContent = `${maxN}`;
-  $("listNote").textContent = `Los ${eps.length} episodios más recientes, con su audio aquí mismo.`;
+  $("epCount").textContent = `${eps.length}`;
+  $("listNote").textContent = `Los ${eps.length} episodios, con su audio aquí mismo.`;
   renderChips();
   renderList();
   renderGallery();
-  const m = location.hash.match(/^#ep-(\d+)$/);
+  const m = location.hash.match(/^#ep-(x?\d+)$/);
   if (m) { play(m[1], false); $("ep-" + m[1])?.scrollIntoView({ block: "center" }); }
 }).catch(() => {
   $("latest").innerHTML = `<div class="latest-skel">No pude cargar los episodios ahorita. Puedes escucharlos en <a href="${esc(CFG.links?.spotify || "#escucha")}">Spotify</a>.</div>`;
