@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 
@@ -33,25 +33,31 @@
 </header>
 
 <main>
-  <section class="hero hub-hero">
-    <div class="wrap hub-in">
-      <div>
-        <p class="kicker">Jessica Garza</p>
-        <h1>Efecto Inspiración</h1>
-        <p class="hub-motto">Inspirar · Transformar · Trascender</p>
-        <p class="lead">Podcast, libros y narrativas que conectan con las personas.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="#explora">Explorar</a>
-          <a class="btn btn-ghost" href="jessica/">Conoce a Jessica</a>
-        </div>
+  <section class="cover">
+    <!-- Video de fondo (sin sonido, en loop). Para cambiarlo, reemplaza assets/video/portada.mp4 y portada.jpg. -->
+    <video class="cover-bg" id="coverVideo" autoplay muted loop playsinline preload="auto" poster="assets/video/portada.jpg" aria-hidden="true">
+      <source src="assets/video/portada.mp4" type="video/mp4">
+    </video>
+    <div class="cover-shade" aria-hidden="true"></div>
+    <div class="wrap cover-in">
+      <p class="cover-kicker">Efecto Inspiración · Jessica Garza</p>
+      <h1>Historias que dejan huella</h1>
+      <p class="cover-motto">Inspirar · Transformar · Trascender</p>
+      <div class="hero-actions">
+        <button class="btn btn-light" type="button" id="playFull">▶ Ver el video completo</button>
+        <a class="btn btn-ghost" href="#explora">Explorar</a>
       </div>
-      <figure class="hub-video" id="hubVideo">
-        <video controls preload="none" playsinline poster="assets/video/poster.jpg" width="960" height="540" aria-label="Video de Efecto Inspiración">
-          <source src="assets/video/efecto-inspiracion.mp4" type="video/mp4">
-        </video>
-      </figure>
     </div>
+    <a class="cover-down" href="#explora" aria-label="Ir a Explora Efecto Inspiración">↓</a>
   </section>
+
+  <!-- Video completo con sonido. Para cambiarlo, reemplaza assets/video/efecto-inspiracion.mp4. -->
+  <dialog class="vmodal" id="videoModal" aria-label="Video de Efecto Inspiración">
+    <button class="vmodal-close" type="button" id="closeFull" aria-label="Cerrar video">×</button>
+    <video id="fullVideo" controls playsinline preload="none" poster="assets/video/poster.jpg">
+      <source src="assets/video/efecto-inspiracion.mp4" type="video/mp4">
+    </video>
+  </dialog>
 
   <section id="explora" class="band">
     <div class="wrap">
@@ -125,6 +131,22 @@
   const map = {"#episodios":"podcast/#episodios","#invitados":"podcast/#invitados","#escucha":"podcast/#escucha","#propon":"podcast/#propon","#podcast":"podcast/","#jessica":"jessica/","#libro":"libros/"};
   if (map[h]) location.replace(map[h]);
   else if (/^#ep-/.test(h)) location.replace("podcast/" + h);
+}
+</script>
+<script>
+{
+  const bg = document.getElementById("coverVideo");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { bg.removeAttribute("autoplay"); bg.pause(); }
+  const dlg = document.getElementById("videoModal"), full = document.getElementById("fullVideo");
+  const close = () => { full.pause(); if (dlg.open) dlg.close(); bg.play().catch(() => {}); };
+  document.getElementById("playFull").addEventListener("click", () => {
+    bg.pause();
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    full.play().catch(() => {});
+  });
+  document.getElementById("closeFull").addEventListener("click", close);
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener("close", () => { full.pause(); bg.play().catch(() => {}); });
 }
 </script>
 </body>
