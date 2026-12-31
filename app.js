@@ -193,13 +193,14 @@ function renderPlatforms() {
     ["youtube", "YouTube", "#e62117", "▶"],
     ["audible", "Audible", "#f7991c", "a"],
     ["instagram", "Instagram", "#d6297d", "◎"],
+    ["facebook", "Facebook", "#1877f2", "f"],
   ].filter(([k]) => L[k]);
   P.push(["rss", "Feed RSS", "#5e2b8f", "≋"]);
   const href = { ...L, rss: CFG.feedUrl };
   $("platforms").innerHTML = P.map(([k, name, color, icon]) => `
     <a class="platform" href="${esc(href[k])}" target="_blank" rel="noopener">
       <i style="background:${color}">${icon}</i>
-      <span>${name}<small>${k === "rss" ? "Para cualquier app de podcasts" : k === "instagram" ? "Síguelo" : "Escúchalo ahí"}</small></span>
+      <span>${name}<small>${k === "rss" ? "Para cualquier app de podcasts" : (k === "instagram" || k === "facebook") ? "Síguelo" : "Escúchalo ahí"}</small></span>
     </a>`).join("");
   if (L.spotify) $("archiveLink").href = L.spotify;
 }
