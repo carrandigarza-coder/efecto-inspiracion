@@ -324,3 +324,14 @@ button{font:inherit;cursor:pointer}
 .area>*:not(img){z-index:1}
 .area-jessica img{opacity:.9}
 .area-tag{background:rgba(255,255,255,.22);backdrop-filter:blur(4px)}
+/* Contacto en Empresa */
+.emp-btn{background:#a5754a;color:#fff;margin-top:22px}
+.emp-btn:hover{background:#8d6139}
+.emp-btn-ghost{border-color:#262a5e;color:#262a5e;background:#fff}
+.emp-contact{background:#f8f2ea}
+.emp-contact-in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.emp-contact h2{margin-top:0}
+.emp-contact-actions{display:flex;flex-wrap:wrap;gap:12px}
+.emp-contact-actions .emp-btn{margin-top:0}
+.emp-contact-soon{margin:0;padding:16px 20px;border:1.5px dashed #a5754a;border-radius:14px;color:#55586f}
+@media (max-width:820px){.emp-contact-in{grid-template-columns:minmax(0,1fr)}}

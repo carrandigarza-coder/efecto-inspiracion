@@ -24,4 +24,12 @@ window.SITE_CONFIG = {
   formEndpoint: "",
   // Opción B: si no hay formEndpoint, el botón abre un correo a esta dirección.
   contactEmail: "",
+
+  // Contacto de Efecto Inspiración Empresa (página Empresa).
+  // Pon el correo y/o el WhatsApp (solo números, con lada: 528112345678).
+  // Mientras estén vacíos, la sección dice que el contacto llega pronto.
+  empresaContacto: {
+    email: "",
+    whatsapp: "",
+  },
 };

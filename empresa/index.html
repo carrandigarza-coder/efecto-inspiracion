@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=10">
+<link rel="stylesheet" href="../styles.css?v=11">
 </head>
 <body>
 
@@ -38,6 +38,7 @@
       <img class="emp-logo" src="../assets/logo-empresa.webp" alt="Efecto Inspiración Empresa" width="900" height="260">
       <h1>Narrativas que conectan</h1>
       <p class="emp-motto">Inspirar · Transformar · Trascender</p>
+      <a class="btn emp-btn" href="#contacto">Contáctanos</a>
     </div>
   </section>
 
@@ -106,6 +107,18 @@
       <strong>Las historias construyen futuros</strong>
     </div>
   </section>
+
+  <section id="contacto" class="band emp emp-contact">
+    <div class="wrap emp-contact-in">
+      <div>
+        <h2>¿Quieres contar la historia de tu organización?</h2>
+        <p>Platiquemos sobre cómo construir narrativas que conecten a tu empresa, institución o marca con sus públicos.</p>
+      </div>
+      <div class="emp-contact-actions" id="empContact">
+        <p class="emp-contact-soon">Muy pronto agregaremos aquí el correo y el WhatsApp de contacto.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
@@ -116,8 +129,21 @@
   </div>
 </footer>
 
-<script src="../config.js"></script>
+<script src="../config.js?v=8"></script>
 <script src="../site.js"></script>
+<script>
+{
+  const c = (window.SITE_CONFIG && window.SITE_CONFIG.empresaContacto) || {};
+  const box = document.getElementById("empContact");
+  const asunto = encodeURIComponent("Contacto desde el sitio · Efecto Inspiración Empresa");
+  const msg = encodeURIComponent("Hola, me interesa saber más sobre Efecto Inspiración Empresa.");
+  const btns = [];
+  const wa = String(c.whatsapp || "").replace(/\D/g, "");
+  if (wa) btns.push(`<a class="btn emp-btn" href="https://wa.me/${wa}?text=${msg}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>`);
+  if (c.email) btns.push(`<a class="btn emp-btn-ghost" href="mailto:${encodeURIComponent(c.email).replace("%40","@")}?subject=${asunto}">Escríbenos un correo</a>`);
+  if (btns.length) box.innerHTML = btns.join("");
+}
+</script>
 
 </body>
 </html>
