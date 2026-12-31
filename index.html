@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -38,20 +38,25 @@
       <div>
         <p class="kicker">Jessica Garza</p>
         <h1>Efecto Inspiración</h1>
-        <p class="lead">Un espacio para compartir las historias de quienes con sus acciones han dejado huella, y así impactar mentes y corazones.</p>
+        <p class="hub-motto">Inspirar · Transformar · Trascender</p>
+        <p class="lead">Historias, libros y narrativas que dejan huella en la mente y en el corazón.</p>
         <div class="hero-actions">
-          <a class="btn btn-light" href="podcast/">Escuchar el podcast</a>
+          <a class="btn btn-light" href="#explora">Explorar</a>
           <a class="btn btn-ghost" href="jessica/">Conoce a Jessica</a>
         </div>
       </div>
+      <div class="hub-side">
+        <!-- Video del inicio: cuando llegue, pon aquí el <iframe> o <video> y quita "hidden". -->
+        <figure class="hub-video" id="hubVideo" hidden></figure>
       <a class="hub-latest" id="hubLatest" href="podcast/" aria-live="polite">
-        <span class="badge">Nuevo episodio</span>
+        <span class="badge">Nuevo en el podcast</span>
         <span class="hub-latest-body">Cargando el episodio más nuevo…</span>
       </a>
+      </div>
     </div>
   </section>
 
-  <section class="band">
+  <section id="explora" class="band">
     <div class="wrap">
       <div class="sec-head"><h2>Explora Efecto Inspiración</h2></div>
       <div class="areas">
@@ -137,6 +142,6 @@
   else if (/^#ep-/.test(h)) location.replace("podcast/" + h);
 }
 </script>
-<script src="hub.js"></script>
+<script src="hub.js?v=8"></script>
 </body>
 </html>
