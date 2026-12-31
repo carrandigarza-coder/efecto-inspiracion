@@ -324,8 +324,9 @@ loadEpisodes().then((data) => {
   if (!eps.length) throw new Error("sin episodios");
   renderLatest(eps[0]);
   $("recentGrid").innerHTML = eps.slice(1, 7).map(cardHTML).join("");
-  $("epCount").textContent = `${eps.length}`;
-  if ($("epCount2")) $("epCount2").textContent = `${eps.length}`;
+  const historias = Math.max(0, eps.length - (Number(CFG.episodiosEspeciales) || 0));
+  $("epCount").textContent = `${historias}`;
+  if ($("epCount2")) $("epCount2").textContent = `${historias}`;
   $("listNote").textContent = `Los ${eps.length} episodios, con su audio aquí mismo.`;
   renderChips();
   renderList();

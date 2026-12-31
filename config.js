@@ -4,6 +4,10 @@ window.SITE_CONFIG = {
   // Respaldo que regenera la GitHub Action. No hace falta tocarlo.
   dataUrl: "data/episodes.json",
 
+  // Episodios especiales que no cuentan como historias propias.
+  // Se restan de "historias compartidas". Si sale otro especial, súmale 1.
+  episodiosEspeciales: 7,
+
   // Plataformas. Un botón vacío ("") no se muestra.
   links: {
     spotify: "https://open.spotify.com/show/1D9AhQcRqoYI89y58ZL7g2",
