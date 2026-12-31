@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efecto Inspiración</title>
+<meta name="claude:search" content="Sitio web de un podcast en español de historias de vida y resiliencia. Se escuchan los episodios con un reproductor propio, se buscan por tema o invitado, y se lee la misión del podcast y sobre su conductora. Diseño en morado y aqua, con galería de invitados y formulario para proponer historias.">
+<meta name="description" content="Efecto Inspiración busca compartir las historias de quienes con sus acciones han dejado huella en diversos ámbitos. Un episodio nuevo cada martes, con Jessica Garza.">
+<meta property="og:title" content="Efecto Inspiración · podcast con Jessica Garza">
+<meta property="og:description" content="Historias de quienes con sus acciones han dejado huella. Un episodio nuevo cada martes.">
+<meta property="og:image" content="https://media.rss.com/efecto-inspiracion/podcast_cover.jpg">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="alternate" type="application/rss+xml" title="Efecto Inspiración" href="https://media.rss.com/efecto-inspiracion/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#inicio"><img src="assets/logo.jpg" alt="" width="40" height="40"><span>Efecto Inspiración</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" class="nav">
+      <a href="#episodios">Episodios</a>
+      <a href="#podcast">El podcast</a>
+      <a href="#jessica">Jessica</a>
+      <a href="#invitados">Invitados</a>
+      <a href="#escucha">Escúchalo</a>
+      <a class="nav-cta" href="#propon">Propón una historia</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker">Podcast con Jessica Garza</p>
+        <h1>Historias de quienes han dejado huella</h1>
+        <p class="lead" id="heroLead">Efecto Inspiración busca compartir las historias de quienes con sus acciones han dejado huella en diversos ámbitos.</p>
+        <p class="hero-meta"><span id="epCount">Más de 300</span> historias · un episodio nuevo cada martes</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#episodios">Ver todos los episodios</a>
+          <a class="btn btn-ghost" href="#escucha">Seguir en tu app</a>
+        </div>
+      </div>
+      <article class="latest" id="latest" aria-live="polite">
+        <div class="latest-skel">Cargando el episodio más nuevo…</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Lo más reciente</h2>
+        <a href="#episodios" class="more">Todos los episodios</a>
+      </div>
+      <div class="grid" id="recentGrid"></div>
+    </div>
+  </section>
+
+  <section id="episodios" class="band band-soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Todos los episodios</h2>
+        <p class="sub" id="listNote"></p>
+      </div>
+      <div class="tools">
+        <label class="search">
+          <span class="sr">Buscar episodios</span>
+          <input id="q" type="search" placeholder="Busca por invitado, tema o palabra" autocomplete="off">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+      </div>
+      <ol class="list" id="list"></ol>
+      <p class="empty" id="empty" hidden>No encontré episodios con esa búsqueda.</p>
+      <p class="archive">¿Buscas una historia más antigua? <a id="archiveLink" href="https://open.spotify.com/show/1D9AhQcRqoYI89y58ZL7g2" target="_blank" rel="noopener">El archivo completo está en Spotify</a>.</p>
+    </div>
+  </section>
+
+  <section id="podcast" class="band mission">
+    <div class="wrap mission-in">
+      <div>
+        <h2>Por qué existe Efecto Inspiración</h2>
+        <p class="big">Efecto Inspiración busca compartir las historias de quienes con sus acciones han dejado huella en diversos ámbitos.</p>
+        <p class="motto">Inspirar. Transformar. Trascender.</p>
+      </div>
+      <ul class="pillars">
+        <li><strong>Impactar</strong> tu mente y tu corazón</li>
+        <li><strong>Conectarte</strong> con tu esencia</li>
+        <li><strong>Provocar</strong> tu creatividad</li>
+        <li><strong>Descubrir</strong> que no hay límites</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="jessica" class="band">
+    <div class="wrap jessica-in">
+      <figure class="portrait todo">
+        <span>Foto de Jessica<br><small>por agregar</small></span>
+      </figure>
+      <div>
+        <p class="kicker dark">Quién conduce</p>
+        <h2>Jessica Garza</h2>
+        <p>Jessica Garza crea y conduce Efecto Inspiración desde Monterrey. Cada semana conversa con una persona cuya historia de vida puede ayudar a alguien más a ver la suya de otra manera.</p>
+        <div class="todo-note">
+          <strong>Por completar con Jessica:</strong> su historia en sus propias palabras, por qué empezó el podcast y una foto. Este espacio no lleva texto inventado.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="invitados" class="band band-deep">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Invitados</h2>
+        <div class="scroller-btns">
+          <button class="round" id="gPrev" aria-label="Invitados anteriores">‹</button>
+          <button class="round" id="gNext" aria-label="Más invitados">›</button>
+        </div>
+      </div>
+      <div class="gallery" id="gallery" tabindex="0" aria-label="Galería de invitados"></div>
+    </div>
+  </section>
+
+  <section id="escucha" class="band">
+    <div class="wrap">
+      <div class="sec-head"><h2>Escúchalo donde quieras</h2></div>
+      <p class="sub">Síguelo en tu app y te llega cada episodio el martes en la mañana.</p>
+      <div class="platforms" id="platforms"></div>
+    </div>
+  </section>
+
+  <section id="propon" class="band band-soft">
+    <div class="wrap form-in">
+      <div>
+        <h2>¿Conoces una historia que inspira?</h2>
+        <p>Cuéntanos de alguien cuya vida pueda ayudar a otros. Puede ser tu historia o la de alguien cercano.</p>
+        <p class="sub" id="formMode"></p>
+      </div>
+      <form id="proposal" class="form" novalidate>
+        <label>Tu nombre<input id="fName" name="nombre" required autocomplete="name"></label>
+        <label>Tu correo<input id="fEmail" name="correo" type="email" required autocomplete="email"></label>
+        <label>¿A quién propones?<input id="fGuest" name="invitado" required></label>
+        <label>Su historia en pocas líneas<textarea id="fStory" name="historia" rows="5" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Enviar propuesta</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span id="year">2026</span> Jessica Garza · Efecto Inspiración</p>
+    <p><a href="https://media.rss.com/efecto-inspiracion/feed.xml">Feed RSS</a> · <a href="#inicio">Volver arriba</a></p>
+  </div>
+</footer>
+
+<div class="player" id="player" hidden>
+  <div class="wrap player-in">
+    <img id="pImg" alt="" width="52" height="52">
+    <div class="p-info">
+      <p class="p-title" id="pTitle"></p>
+      <div class="p-bar">
+        <span id="pCur">0:00</span>
+        <input id="pSeek" type="range" min="0" max="100" step="1" value="0" aria-label="Avanzar en el episodio">
+        <span id="pDur">0:00</span>
+      </div>
+    </div>
+    <div class="p-ctl">
+      <button class="round" id="pBack" aria-label="Regresar 15 segundos">−15</button>
+      <button class="round play" id="pPlay" aria-label="Reproducir">▶</button>
+      <button class="round" id="pFwd" aria-label="Adelantar 30 segundos">+30</button>
+      <button class="speed" id="pRate" aria-label="Velocidad">1×</button>
+    </div>
+  </div>
+  <p class="p-err" id="pErr" hidden></p>
+  <audio id="audio" preload="none"></audio>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

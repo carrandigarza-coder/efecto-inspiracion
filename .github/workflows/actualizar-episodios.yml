@@ -1,0 +1,32 @@
+name: Actualizar episodios
+
+on:
+  schedule:
+    - cron: "0 13 * * *"     # todos los días, 7:00 a. m. en Monterrey
+    - cron: "0 */3 * * 2"    # cada 3 horas los martes (día de estreno)
+  workflow_dispatch:          # botón "Run workflow" para correrlo a mano
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer el feed y regenerar data/episodes.json
+        run: python scripts/build_episodes.py
+      - name: Guardar cambios
+        run: |
+          if git diff --quiet -- data/episodes.json; then
+            echo "Sin episodios nuevos."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/episodes.json
+          git commit -m "Actualiza episodios desde el feed"
+          git push
