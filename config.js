@@ -18,18 +18,14 @@ window.SITE_CONFIG = {
     facebook: "https://www.facebook.com/share/1AVufC6Ne5/",
   },
 
-  // Formulario "Propón un invitado".
-  // Opción A: crea un formulario gratis en formspree.io y pega aquí su URL
-  // (algo como "https://formspree.io/f/abcdwxyz").
-  formEndpoint: "",
-  // Opción B: si no hay formEndpoint, el botón abre un correo a esta dirección.
-  contactEmail: "",
+  // Formularios del sitio ("Propón un invitado" en Podcast y "Contacto" en Empresa).
+  // Se envían solos con FormSubmit (formsubmit.co), sin mostrar el correo en la página.
+  // El primer envío hace que a Jessica le llegue un correo de FormSubmit para activarlo (una sola vez).
+  // Al activarlo, FormSubmit da un alias aleatorio: reemplaza aquí el correo por ese alias
+  // (https://formsubmit.co/ajax/ALIAS) para que el correo tampoco quede en el código.
+  formEndpoint: "https://formsubmit.co/ajax/jessica@carrandi.com",
 
-  // Contacto de Efecto Inspiración Empresa (página Empresa).
-  // Pon el correo y/o el WhatsApp (solo números, con lada: 528112345678).
-  // Mientras estén vacíos, la sección dice que el contacto llega pronto.
-  empresaContacto: {
-    email: "",
-    whatsapp: "",
-  },
+  // WhatsApp de Efecto Inspiración Empresa (opcional): solo números, con lada (528112345678).
+  // Si se llena, aparece un botón de WhatsApp junto al formulario de Empresa.
+  empresaWhatsapp: "",
 };

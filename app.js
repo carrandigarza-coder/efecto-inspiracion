@@ -298,34 +298,10 @@ $("gNext").addEventListener("click", () => slide(1));
 $("gallery").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") slide(1); if (e.key === "ArrowLeft") slide(-1); });
 
 /* ---------- Formulario ---------- */
-(() => {
-  const msg = $("formMsg");
-  $("formMode").textContent = CFG.formEndpoint ? "" : CFG.contactEmail
-    ? "Al enviar se abre tu correo con la propuesta lista."
-    : "El formulario todavía no está conectado a un correo (pendiente de configurar).";
-  $("proposal").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const f = e.target;
-    msg.className = "form-msg";
-    if (!f.checkValidity()) { msg.textContent = "Llena los cuatro campos, por favor."; msg.classList.add("err"); return; }
-    const data = Object.fromEntries(new FormData(f));
-    if (CFG.formEndpoint) {
-      try {
-        const r = await fetch(CFG.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(f) });
-        if (!r.ok) throw new Error(r.status);
-        msg.textContent = "¡Gracias! Recibimos tu propuesta.";
-        f.reset();
-      } catch { msg.textContent = "No se pudo enviar. Intenta de nuevo en un momento."; msg.classList.add("err"); }
-    } else if (CFG.contactEmail) {
-      const body = `Nombre: ${data.nombre}\nCorreo: ${data.correo}\nPropongo a: ${data.invitado}\n\n${data.historia}`;
-      location.href = `mailto:${CFG.contactEmail}?subject=${encodeURIComponent("Propuesta de invitado para Efecto Inspiración")}&body=${encodeURIComponent(body)}`;
-      msg.textContent = `Se abrió tu correo. Si no, escríbenos a ${CFG.contactEmail}.`;
-    } else {
-      msg.textContent = "El formulario aún no está conectado, así que tu propuesta no se envió.";
-      msg.classList.add("err");
-    }
-  });
-})();
+$("proposal").addEventListener("submit", (e) => {
+  e.preventDefault();
+  window.sendForm(e.target, "Propuesta de invitado · Efecto Inspiración", $("formMsg"));
+});
 
 /* ---------- Arranque ---------- */
 loadEpisodes().then((data) => {

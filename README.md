@@ -20,7 +20,7 @@ Efecto Inspiración es el sitio principal y de ahí salen las áreas:
 
 - `index.html`: inicio. Presenta la marca, el episodio más nuevo, tarjetas a cada área y el texto de Jessica.
 - `podcast/`: todos los episodios con reproductor, buscador, filtros por tema, invitados, plataformas y el formulario.
-- `libros/`: «Efecto Inspiración. El poder de tu historia» (con link a Amazon) y «Atrévete» (pendiente).
+- `libros/`: «Efecto Inspiración. El poder de tu historia» (con link a Amazon) y «¡Atrévete!» (portada lista; faltan descripción y link de compra).
 - `empresa/`: Efecto Inspiración Empresa (próximamente).
 - `jessica/`: quién es Jessica.
 
@@ -33,10 +33,11 @@ el inicio usa `hub.js`.
 ## Pendientes
 
 - `config.js`: confirmar los links de Apple Podcasts y YouTube; agregar Audible.
-- «Atrévete»: portada, descripción y link de compra en `libros/index.html`.
+- «¡Atrévete!»: descripción y link de compra en `libros/index.html`.
 - Efecto Inspiración Empresa: contenido en `empresa/index.html`.
-- `config.js`: conectar el formulario. Lo más simple es crear un formulario gratis en
-  formspree.io y pegar su URL en `formEndpoint`, o poner un correo en `contactEmail`.
+- Formularios (Podcast y Empresa): se envían con FormSubmit al correo puesto en `formEndpoint`
+  de `config.js`. El primer envío manda a Jessica un correo para activarlo; luego cambia el correo
+  por el alias que da FormSubmit. El correo no aparece en ninguna página.
 - `assets/logo.jpg` es una copia de baja resolución del logo; conviene cambiarla por el archivo original.
 
 ## Publicar en GitHub Pages
