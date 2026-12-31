@@ -20,8 +20,8 @@ Nadie tiene que editar nada cuando sale un episodio.
 - Los 6 episodios anteriores.
 - Todos los episodios del feed (361 al 31 de diciembre de 2026) con buscador y filtros por tema.
   Los temas se asignan por palabras clave de la descripción, así que pueden fallar a veces.
-- Misión del podcast (texto tomado de la descripción oficial del feed).
-- Sección de Jessica (pendiente: su texto y su foto).
+- Misión del podcast, con el texto de Jessica y los cuatro objetivos de la descripción oficial.
+- Sección de Jessica con su semblanza y foto, y su texto de por qué existe el podcast.
 - Galería de invitados.
 - Botones a Spotify, Apple Podcasts, YouTube y el feed RSS.
 - Formulario "Propón una historia".
@@ -30,10 +30,9 @@ Nadie tiene que editar nada cuando sale un episodio.
 
 ## Pendientes
 
-- `config.js`: confirmar los links de Apple Podcasts y YouTube; agregar Audible e Instagram.
+- `config.js`: confirmar los links de Apple Podcasts y YouTube; agregar Audible.
 - `config.js`: conectar el formulario. Lo más simple es crear un formulario gratis en
   formspree.io y pegar su URL en `formEndpoint`, o poner un correo en `contactEmail`.
-- `index.html`, sección `#jessica`: texto de Jessica y su foto (por ejemplo `assets/jessica.jpg`).
 - `assets/logo.jpg` es una copia de baja resolución del logo; conviene cambiarla por el archivo original.
 
 ## Publicar en GitHub Pages

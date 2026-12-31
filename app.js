@@ -329,6 +329,7 @@ loadEpisodes().then((data) => {
   renderLatest(eps[0]);
   $("recentGrid").innerHTML = eps.slice(1, 7).map(cardHTML).join("");
   $("epCount").textContent = `${eps.length}`;
+  if ($("epCount2")) $("epCount2").textContent = `${eps.length}`;
   $("listNote").textContent = `Los ${eps.length} episodios, con su audio aquí mismo.`;
   renderChips();
   renderList();

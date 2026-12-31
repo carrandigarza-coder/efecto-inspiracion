@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
     apple: "https://podcasts.apple.com/mx/podcast/efecto-inspiraci%C3%B3n/id1796418990", // por confirmar
     youtube: "https://www.youtube.com/@EfectoInspiraci%C3%B3n", // por confirmar
     audible: "", // pendiente: pegar el link de Audible
-    instagram: "", // pendiente: pegar el link de Instagram
+    instagram: "https://www.instagram.com/efectoinspiracion/",
   },
 
   // Formulario "Propón un invitado".
