@@ -341,3 +341,5 @@ button{font:inherit;cursor:pointer}
 .emp-form input,.emp-form textarea{background:#fff;color:#2a2d4a;border-color:#ddd3c4}
 .emp-form .btn{margin-top:0}
 .emp-contact-in{align-items:start}
+.area{min-height:400px}
+.area em{margin-top:6px}
