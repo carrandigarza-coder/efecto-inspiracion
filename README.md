@@ -14,23 +14,27 @@ Sitio estático (HTML, CSS y JavaScript, sin dependencias) para el podcast de Je
 
 Nadie tiene que editar nada cuando sale un episodio.
 
-## Qué hay en la página
+## Estructura
 
-- Portada con el episodio más nuevo y botón para escucharlo.
-- Los 6 episodios anteriores.
-- Todos los episodios del feed (361 al 31 de diciembre de 2026) con buscador y filtros por tema.
-  Los temas se asignan por palabras clave de la descripción, así que pueden fallar a veces.
-- Misión del podcast, con el texto de Jessica y los cuatro objetivos de la descripción oficial.
-- Sección de Jessica con su semblanza y foto, y su texto de por qué existe el podcast.
-- Galería de invitados.
-- Botones a Spotify, Apple Podcasts, YouTube y el feed RSS.
-- Formulario "Propón una historia".
-- Reproductor propio fijo abajo: pausa, −15 s, +30 s, velocidad, y recuerda dónde te quedaste.
-  Cada episodio tiene su link propio, por ejemplo `#ep-354`.
+Efecto Inspiración es el sitio principal y de ahí salen las áreas:
+
+- `index.html`: inicio. Presenta la marca, el episodio más nuevo, tarjetas a cada área y el texto de Jessica.
+- `podcast/`: todos los episodios con reproductor, buscador, filtros por tema, invitados, plataformas y el formulario.
+- `libros/`: «Efecto Inspiración. El poder de tu historia» (con link a Amazon) y «Atrévete» (pendiente).
+- `empresa/`: Efecto Inspiración Empresa (próximamente).
+- `jessica/`: quién es Jessica.
+
+Para agregar un área nueva: copia una carpeta (por ejemplo `empresa/`), cambia su contenido y agrega el link
+en el menú de cada página.
+
+Archivos comunes: `styles.css`, `site.js` (menú), `config.js` (links). El podcast usa `app.js`;
+el inicio usa `hub.js`.
 
 ## Pendientes
 
 - `config.js`: confirmar los links de Apple Podcasts y YouTube; agregar Audible.
+- «Atrévete»: portada, descripción y link de compra en `libros/index.html`.
+- Efecto Inspiración Empresa: contenido en `empresa/index.html`.
 - `config.js`: conectar el formulario. Lo más simple es crear un formulario gratis en
   formspree.io y pegar su URL en `formEndpoint`, o poner un correo en `contactEmail`.
 - `assets/logo.jpg` es una copia de baja resolución del logo; conviene cambiarla por el archivo original.

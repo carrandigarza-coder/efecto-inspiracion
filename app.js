@@ -1,6 +1,7 @@
 /* Efecto Inspiración: lee los episodios, los muestra y los reproduce. */
 {
 const CFG = window.SITE_CONFIG || {};
+const ROOT = window.SITE_ROOT || "";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = {
@@ -114,7 +115,7 @@ async function loadEpisodes() {
     } catch { /* sigue con el respaldo */ }
   }
   // 2) El respaldo que regenera la GitHub Action.
-  const r = await fetchWithTimeout(CFG.dataUrl || "data/episodes.json", 10000);
+  const r = await fetchWithTimeout(ROOT + (CFG.dataUrl || "data/episodes.json"), 10000);
   return r.json();
 }
 
@@ -219,7 +220,7 @@ function play(number, autoplay = true) {
     audio.dataset.resume = saved && saved < ep.duration - 30 ? saved : 0;
     $("pTitle").textContent = ep.title;
     const holder = $("pImg");
-    if (holder.tagName === "IMG") { holder.src = ep.image || "assets/logo.jpg"; holder.onerror = () => { holder.onerror = null; holder.src = "assets/logo.jpg"; }; }
+    if (holder.tagName === "IMG") { holder.src = ep.image || ROOT + "assets/logo.jpg"; holder.onerror = () => { holder.onerror = null; holder.src = ROOT + "assets/logo.jpg"; }; }
     $("pDur").textContent = clock(ep.duration);
     $("pSeek").max = ep.duration || 100;
     $("player").hidden = false;
@@ -278,16 +279,10 @@ document.addEventListener("click", (e) => {
   if (c) { active = c.dataset.topic; renderChips(); renderList(); }
 });
 $("q").addEventListener("input", (e) => { query = e.target.value; renderList(); });
-$("menuBtn").addEventListener("click", () => {
-  const open = $("nav").classList.toggle("open");
-  $("menuBtn").setAttribute("aria-expanded", open);
-});
-$("nav").addEventListener("click", (e) => { if (e.target.tagName === "A") { $("nav").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", false); } });
 const slide = (dir) => { const g = $("gallery"); g.scrollBy({ left: dir * g.clientWidth * 0.8, behavior: "smooth" }); };
 $("gPrev").addEventListener("click", () => slide(-1));
 $("gNext").addEventListener("click", () => slide(1));
 $("gallery").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") slide(1); if (e.key === "ArrowLeft") slide(-1); });
-$("year").textContent = new Date().getFullYear();
 
 /* ---------- Formulario ---------- */
 (() => {

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Efecto Inspiración</title>
-<meta name="claude:search" content="Sitio web de un podcast en español de historias de vida y resiliencia. Se escuchan los episodios con un reproductor propio, se buscan por tema o invitado, y se lee la misión del podcast y sobre su conductora. Diseño en morado y aqua, con galería de invitados y formulario para proponer historias.">
-<meta name="description" content="Efecto Inspiración busca compartir las historias de quienes con sus acciones han dejado huella en diversos ámbitos. Un episodio nuevo cada martes, con Jessica Garza.">
-<meta property="og:title" content="Efecto Inspiración · podcast con Jessica Garza">
-<meta property="og:description" content="Historias de quienes con sus acciones han dejado huella. Un episodio nuevo cada martes.">
+<title>Efecto Inspiración · Jessica Garza</title>
+<meta name="claude:search" content="Sitio de una marca de historias inspiradoras con podcast, libros y una sección para empresas. Página de inicio con tarjetas hacia cada área, el episodio más reciente y el texto de su creadora sobre por qué existe. Diseño morado y aqua.">
+<meta name="description" content="Efecto Inspiración, de Jessica Garza: el podcast, los libros y Efecto Inspiración Empresa.">
+<meta property="og:title" content="Efecto Inspiración · Jessica Garza">
+<meta property="og:description" content="Efecto Inspiración, de Jessica Garza: el podcast, los libros y Efecto Inspiración Empresa.">
 <meta property="og:image" content="https://media.rss.com/efecto-inspiracion/podcast_cover.jpg">
 <link rel="icon" href="assets/logo.jpg">
 <link rel="alternate" type="application/rss+xml" title="Efecto Inspiración" href="https://media.rss.com/efecto-inspiracion/feed.xml">
@@ -20,69 +20,71 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#inicio"><img src="assets/logo.jpg" alt="" width="40" height="40"><span>Efecto Inspiración</span></a>
+    <a class="brand" href="./"><img src="assets/logo.jpg" alt="" width="40" height="40"><span>Efecto Inspiración</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menú</button>
     <nav id="nav" class="nav">
-      <a href="#episodios">Episodios</a>
-      <a href="#podcast">El podcast</a>
-      <a href="#jessica">Jessica</a>
-      <a href="#libro">El libro</a>
-      <a href="#invitados">Invitados</a>
-      <a href="#escucha">Escúchalo</a>
-      <a class="nav-cta" href="#propon">Propón una historia</a>
+      <a href="./" aria-current="page">Inicio</a>
+      <a href="podcast/">Podcast</a>
+      <a href="libros/">Libros</a>
+      <a href="empresa/">Empresa</a>
+      <a href="jessica/">Quién es Jessica</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section id="inicio" class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="kicker">Podcast con Jessica Garza</p>
-        <h1>Historias de quienes han dejado huella</h1>
-        <p class="lead" id="heroLead">Efecto Inspiración busca compartir las historias de quienes con sus acciones han dejado huella en diversos ámbitos.</p>
-        <p class="hero-meta"><span id="epCount">Más de 350</span> historias que se escuchan en más de 35 países</p>
+  <section class="hero hub-hero">
+    <div class="wrap hub-in">
+      <div>
+        <p class="kicker">Jessica Garza</p>
+        <h1>Efecto Inspiración</h1>
+        <p class="lead">Un espacio para compartir las historias de quienes con sus acciones han dejado huella, y así impactar mentes y corazones.</p>
         <div class="hero-actions">
-          <a class="btn btn-light" href="#episodios">Ver todos los episodios</a>
-          <a class="btn btn-ghost" href="#escucha">Seguir en tu app</a>
+          <a class="btn btn-light" href="podcast/">Escuchar el podcast</a>
+          <a class="btn btn-ghost" href="jessica/">Conoce a Jessica</a>
         </div>
       </div>
-      <article class="latest" id="latest" aria-live="polite">
-        <div class="latest-skel">Cargando el episodio más nuevo…</div>
-      </article>
+      <a class="hub-latest" id="hubLatest" href="podcast/" aria-live="polite">
+        <span class="badge">Nuevo episodio</span>
+        <span class="hub-latest-body">Cargando el episodio más nuevo…</span>
+      </a>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>Lo más reciente</h2>
-        <a href="#episodios" class="more">Todos los episodios</a>
+      <div class="sec-head"><h2>Explora Efecto Inspiración</h2></div>
+      <div class="areas">
+        <a class="area area-podcast" href="podcast/">
+          <span class="area-tag">Podcast</span>
+          <strong>Historias que dejan huella</strong>
+          <span>Más de 350 conversaciones, un episodio nuevo cada martes. Escúchalos aquí mismo.</span>
+          <em>Ir al podcast</em>
+        </a>
+        <a class="area area-libros" href="libros/">
+          <span class="area-tag">Libros</span>
+          <strong>Los libros de Jessica</strong>
+          <span>«Efecto Inspiración. El poder de tu historia» y «Atrévete».</span>
+          <em>Ver los libros</em>
+        </a>
+        <a class="area area-empresa" href="empresa/">
+          <span class="area-tag">Empresa</span>
+          <strong>Efecto Inspiración Empresa</strong>
+          <span>Muy pronto, toda la información aquí.</span>
+          <em>Saber más</em>
+        </a>
+        <a class="area area-jessica" href="jessica/">
+          <img src="assets/jessica-microfono.jpg" alt="" loading="lazy" width="720" height="1079">
+          <span class="area-tag">Quién es Jessica</span>
+          <strong>Jessica Garza</strong>
+          <span>Creadora de Efecto Inspiración, autora y conferencista.</span>
+          <em>Conocerla</em>
+        </a>
       </div>
-      <div class="grid" id="recentGrid"></div>
     </div>
   </section>
 
-  <section id="episodios" class="band band-soft">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Todos los episodios</h2>
-        <p class="sub" id="listNote"></p>
-      </div>
-      <div class="tools">
-        <label class="search">
-          <span class="sr">Buscar episodios</span>
-          <input id="q" type="search" placeholder="Busca por invitado, tema o palabra" autocomplete="off">
-        </label>
-        <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
-      </div>
-      <ol class="list" id="list"></ol>
-      <p class="empty" id="empty" hidden>No encontré episodios con esa búsqueda.</p>
-      <p class="archive">También puedes escuchar todos los episodios en <a id="archiveLink" href="https://open.spotify.com/show/1D9AhQcRqoYI89y58ZL7g2" target="_blank" rel="noopener">Spotify</a>.</p>
-    </div>
-  </section>
-
-  <section id="podcast" class="band mission">
+  <section id="por-que" class="band mission">
     <div class="wrap">
       <div class="mission-in">
         <div class="quote">
@@ -96,124 +98,29 @@
         </div>
         <figure class="photo"><img src="assets/jessica-retrato.jpg" alt="Jessica Garza" width="1000" height="673" loading="lazy"></figure>
       </div>
-      <div class="reach">
-        <div><strong id="epCount2">361</strong><span>historias compartidas</span></div>
-        <div><strong>35+</strong><span>países donde se escucha</span></div>
-        <div><strong>Martes</strong><span>un episodio nuevo cada semana</span></div>
-      </div>
-      <ul class="pillars">
-        <li><strong>Impactar</strong> tu mente y tu corazón</li>
-        <li><strong>Conectarte</strong> con tu esencia</li>
-        <li><strong>Provocar</strong> tu creatividad</li>
-        <li><strong>Descubrir</strong> que no hay límites</li>
-      </ul>
-      <p class="motto">Inspirar. Transformar. Trascender.</p>
     </div>
   </section>
 
-  <section id="jessica" class="band">
-    <div class="wrap jessica-in">
-      <figure class="portrait"><img src="assets/jessica-microfono.jpg" alt="Jessica Garza con un micrófono" width="720" height="1079" loading="lazy"></figure>
-      <div>
-        <p class="kicker dark">Quién conduce</p>
-        <h2>Jessica Garza</h2>
-        <p>Jessica es esposa y madre de tres. Es una apasionada de la acción comunitaria y el liderazgo, y cree firmemente que la participación ciudadana es el vehículo del cambio.</p>
-        <p>Su amplia experiencia en el ramo educativo, social y en los medios de comunicación le ha desarrollado una gran habilidad para relacionarse con los demás e inspirarlos a la acción. Ha sido conferencista en eventos nacionales e internacionales, así como consejera de distintas organizaciones.</p>
-        <p>Es la creadora del podcast Efecto Inspiración, un espacio de diálogo que visibiliza cientos de testimonios que llegan a más de 35 países.</p>
-        <dl class="creds">
-          <div><dt>Libros</dt><dd>«Atrévete» y «Efecto Inspiración. El poder de tu historia»</dd></div>
-          <div><dt>Reconocimientos</dt><dd>Honoring the Change Makers Award, Premio Estatal de la Juventud y Reconocimiento Borrego de Oro a la Trayectoria</dd></div>
-          <div><dt>Estudios</dt><dd>Lic. en Mercadotecnia por el Tecnológico de Monterrey y maestría en Dirección de Comunicación y Relaciones Públicas por la Escuela de Administración de Empresas de España, en conjunto con la Universidad de Barcelona</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section id="libro" class="band book">
-    <div class="wrap book-in">
-      <figure class="book-cover"><img src="assets/libro-efecto-inspiracion.webp" alt="Portada del libro Efecto Inspiración. El poder de tu historia, de Jessica Garza" width="560" height="676" loading="lazy"></figure>
-      <div>
-        <p class="kicker">El libro de Jessica</p>
-        <h2>Efecto Inspiración. El poder de tu historia</h2>
-        <p class="book-by">Jessica Garza · WAS Editorial</p>
-        <p>Jessica Garza, impulsada por su curiosidad insaciable por conocer las historias de personas inspiradoras, creó el pódcast Efecto Inspiración. A lo largo de su recorrido por cientos de historias, se preguntó: ¿qué factores tienen en común estas personas para ser una fuente de inspiración?</p>
-        <p>Este libro surge de esa reflexión. A través de sus páginas, Jessica nos muestra que todos tenemos una historia poderosa capaz de inspirar y transformar vidas, y que todos podemos ser una influencia significativa si sabemos cómo hacerlo.</p>
-        <p>Te ayudará a descubrir las virtudes ocultas en tu propia historia y cómo pueden impactar a quienes te rodean, para crear un mundo donde podamos reconocernos en el otro con amor y empatía.</p>
-        <a class="btn btn-light" href="https://a.co/d/07WFrFDd" target="_blank" rel="noopener">Comprar en Amazon</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="invitados" class="band band-deep">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Invitados</h2>
-        <div class="scroller-btns">
-          <button class="round" id="gPrev" aria-label="Invitados anteriores">‹</button>
-          <button class="round" id="gNext" aria-label="Más invitados">›</button>
-        </div>
-      </div>
-      <div class="gallery" id="gallery" tabindex="0" aria-label="Galería de invitados"></div>
-    </div>
-  </section>
-
-  <section id="escucha" class="band">
-    <div class="wrap">
-      <div class="sec-head"><h2>Escúchalo donde quieras</h2></div>
-      <p class="sub">Síguelo en tu app y te llega cada episodio el martes en la mañana.</p>
-      <div class="platforms" id="platforms"></div>
-    </div>
-  </section>
-
-  <section id="propon" class="band band-soft">
-    <div class="wrap form-in">
-      <div>
-        <h2>¿Conoces una historia que inspira?</h2>
-        <p>Cuéntanos de alguien cuya vida pueda ayudar a otros. Puede ser tu historia o la de alguien cercano.</p>
-        <p class="sub" id="formMode"></p>
-      </div>
-      <form id="proposal" class="form" novalidate>
-        <label>Tu nombre<input id="fName" name="nombre" required autocomplete="name"></label>
-        <label>Tu correo<input id="fEmail" name="correo" type="email" required autocomplete="email"></label>
-        <label>¿A quién propones?<input id="fGuest" name="invitado" required></label>
-        <label>Su historia en pocas líneas<textarea id="fStory" name="historia" rows="5" required></textarea></label>
-        <button class="btn btn-primary" type="submit">Enviar propuesta</button>
-        <p class="form-msg" id="formMsg" role="status"></p>
-      </form>
-    </div>
-  </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
     <p>© <span id="year">2026</span> Jessica Garza · Efecto Inspiración</p>
-    <p><a href="https://media.rss.com/efecto-inspiracion/feed.xml">Feed RSS</a> · <a href="#inicio">Volver arriba</a></p>
+    <p><a href="podcast/">Podcast</a> · <a href="libros/">Libros</a> · <a href="empresa/">Empresa</a> · <a href="jessica/">Quién es Jessica</a></p>
   </div>
 </footer>
 
-<div class="player" id="player" hidden>
-  <div class="wrap player-in">
-    <img id="pImg" alt="" width="52" height="52">
-    <div class="p-info">
-      <p class="p-title" id="pTitle"></p>
-      <div class="p-bar">
-        <span id="pCur">0:00</span>
-        <input id="pSeek" type="range" min="0" max="100" step="1" value="0" aria-label="Avanzar en el episodio">
-        <span id="pDur">0:00</span>
-      </div>
-    </div>
-    <div class="p-ctl">
-      <button class="round" id="pBack" aria-label="Regresar 15 segundos">−15</button>
-      <button class="round play" id="pPlay" aria-label="Reproducir">▶</button>
-      <button class="round" id="pFwd" aria-label="Adelantar 30 segundos">+30</button>
-      <button class="speed" id="pRate" aria-label="Velocidad">1×</button>
-    </div>
-  </div>
-  <p class="p-err" id="pErr" hidden></p>
-  <audio id="audio" preload="none"></audio>
-</div>
-
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="site.js"></script>
+<script>
+{
+  // Enlaces antiguos de la página única: llevarlos a la sección nueva
+  const h = location.hash;
+  const map = {"#episodios":"podcast/#episodios","#invitados":"podcast/#invitados","#escucha":"podcast/#escucha","#propon":"podcast/#propon","#podcast":"podcast/","#jessica":"jessica/","#libro":"libros/"};
+  if (map[h]) location.replace(map[h]);
+  else if (/^#ep-/.test(h)) location.replace("podcast/" + h);
+}
+</script>
+<script src="hub.js"></script>
 </body>
 </html>
