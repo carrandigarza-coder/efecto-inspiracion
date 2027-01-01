@@ -26,11 +26,15 @@ window.sendForm = async (form, subject, msg) => {
   try {
     const r = await fetch(cfg.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: fd });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
+    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || String(r.status));
     form.reset();
     msg.textContent = "¡Gracias! Lo recibimos.";
-  } catch {
-    msg.textContent = "No se pudo enviar. Intenta de nuevo en un momento.";
+  } catch (e) {
+    console.warn("Formulario:", e && e.message);
+    const pendiente = /activ/i.test((e && e.message) || "");
+    msg.textContent = pendiente
+      ? "Estamos terminando de activar este formulario. Por favor intenta de nuevo más tarde."
+      : "No se pudo enviar. Intenta de nuevo en un momento.";
     msg.classList.add("err");
   } finally { if (btn) btn.disabled = false; }
 };
