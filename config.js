@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   // El primer envío hace que a Jessica le llegue un correo de FormSubmit para activarlo (una sola vez).
   // Al activarlo, FormSubmit da un alias aleatorio: reemplaza aquí el correo por ese alias
   // (https://formsubmit.co/ajax/ALIAS) para que el correo tampoco quede en el código.
-  formEndpoint: "https://formsubmit.co/ajax/jessica@carrandi.com",
+  formEndpoint: "https://formsubmit.co/ajax/jessica@efectoinspiracion.com",
 
   // WhatsApp de Efecto Inspiración Empresa (opcional): solo números, con lada (528112345678).
   // Si se llena, aparece un botón de WhatsApp junto al formulario de Empresa.
