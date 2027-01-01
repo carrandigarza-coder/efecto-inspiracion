@@ -369,3 +369,33 @@ button{font:inherit;cursor:pointer}
 @media (max-width:420px){.brand-both img:first-child{width:42px;height:42px}.brand .brand-emp{height:36px}}
 .vmodal-frame{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
 .vmodal-frame iframe{width:100%;height:100%;border:0;display:block}
+/* Empresa en versión oscura, con los colores del logo (azul marino #252C5E y bronce #966C46) */
+.emp-hero{background:radial-gradient(ellipse at 50% 0%,#252c5e 0%,#0f1230 70%);color:#f1f2f8;border-bottom:6px solid #966c46}
+.emp-hero h1{color:#f6f1e9}
+.emp-motto{color:#d1a577}
+.emp{background:#151939;color:#d7d9e8}
+.emp h2{color:#d1a577}
+.emp-bridge{background:#1d2250}
+.emp-soft{background:#0f1230}
+.emp-contact{background:#1d2250}
+.emp-intro{color:#c7cadf}
+.emp-lead{background:#252c5e;color:#f6f1e9;border:1px solid rgba(209,165,119,.35)}
+.emp-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-top:4px solid #c89a6b;color:#d7d9e8;box-shadow:none}
+.emp-card strong{color:#f6f1e9}
+.emp-card.dark{background:#0b0e27;border-top-color:#c89a6b}
+.emp-card em{color:#d9b48a}
+.emp-pairs li{color:#ecdcc8}
+.emp-quote{color:#d1a577}
+.emp-list li::marker{color:#d1a577}
+.emp-method{background:rgba(255,255,255,.05);border-left:5px solid #c89a6b;color:#e3e5f1}
+.emp-statement{background:linear-gradient(135deg,#252c5e 0%,#0f1230 100%);border-top:1px solid rgba(209,165,119,.3);border-bottom:1px solid rgba(209,165,119,.3)}
+.emp-statement strong{color:#d1a577}
+.emp-btn{background:#d1a577;color:#10132e}
+.emp-btn:hover{background:#e2bb90}
+.emp-btn-ghost{background:transparent;border-color:#d1a577;color:#f6f1e9}
+.emp-form{background:#0f1230;border-color:rgba(255,255,255,.1);color:#eef0f8}
+.emp-form input,.emp-form textarea{background:#181d45;color:#fff;border-color:rgba(255,255,255,.18)}
+.emp-form input:focus,.emp-form textarea:focus{border-color:#d1a577;outline:none}
+.emp-form .opt{color:#a9add0}
+.emp-form .form-msg{color:#9fe3da}
+.emp-form .form-msg.err{color:#ffab9f}
