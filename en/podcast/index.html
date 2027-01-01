@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast · Efecto Inspiración</title>
+<meta name="claude:search" content="English page of a Spanish-language podcast of life stories. Every episode plays in its own player, can be searched by topic or guest, and there is a guest gallery and a form to suggest stories.">
+<meta name="description" content="Listen to every episode of the Efecto Inspiración podcast with Jessica Garza, in Spanish. A new episode every Tuesday.">
+<link rel="canonical" href="https://efectoinspiracion.com/en/podcast/">
+<link rel="alternate" hreflang="es" href="https://efectoinspiracion.com/podcast/">
+<link rel="alternate" hreflang="en" href="https://efectoinspiracion.com/en/podcast/">
+<link rel="alternate" hreflang="x-default" href="https://efectoinspiracion.com/podcast/">
+<meta property="og:url" content="https://efectoinspiracion.com/en/podcast/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Efecto Inspiración">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Podcast · Efecto Inspiración">
+<meta property="og:description" content="Listen to every episode of the Efecto Inspiración podcast with Jessica Garza, in Spanish. A new episode every Tuesday.">
+<meta property="og:image" content="https://media.rss.com/efecto-inspiracion/podcast_cover.jpg">
+<link rel="icon" href="../../assets/logo.jpg">
+<link rel="alternate" type="application/rss+xml" title="Efecto Inspiración" href="https://media.rss.com/efecto-inspiracion/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=25">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../"><img src="../../assets/logo.jpg" alt="" width="40" height="40"><span>Efecto Inspiración</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav">
+      <a href=".././">Home</a>
+      <a href="../podcast/" aria-current="page">Podcast</a>
+      <a href="../libros/">Books</a>
+      <a href="../empresa/">Business</a>
+      <a href="../jessica/">About Jessica</a>
+    </nav>
+    <div class="lang-switch" role="navigation" aria-label="Language"><a href="/podcast/" hreflang="es" lang="es">ES</a><span aria-current="true">EN</span></div>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker">Jessica Garza's podcast</p>
+        <h1>Stories of people who have left a mark</h1>
+        <p class="lead" id="heroLead">Efecto Inspiración shares the stories of people whose actions have left a mark in many fields.</p>
+        <p class="hero-meta"><span id="epCount">More than 350</span> stories in Spanish, heard in more than 40 countries</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#episodios">See all episodes</a>
+          <a class="btn btn-ghost" href="#escucha">Follow in your app</a>
+        </div>
+      </div>
+      <article class="latest" id="latest" aria-live="polite">
+        <div class="latest-skel">Loading the newest episode…</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Latest episodes</h2>
+        <a href="#episodios" class="more">All episodes</a>
+      </div>
+      <div class="grid" id="recentGrid"></div>
+    </div>
+  </section>
+
+  <section id="mision" class="band mission">
+    <div class="wrap">
+      <h2>The podcast</h2>
+      <p class="big">Efecto Inspiración shares the stories of people whose actions have left a mark in many fields.</p>
+      <div class="reach">
+        <div><strong id="epCount2">354</strong><span>stories shared</span></div>
+        <div><strong>40+</strong><span>countries where people listen</span></div>
+        <div><strong>Tuesdays</strong><span>a new episode every week</span></div>
+      </div>
+      <ul class="pillars">
+        <li><strong>Move</strong> your mind and your heart</li>
+        <li><strong>Connect</strong> with your essence</li>
+        <li><strong>Awaken</strong> your creativity</li>
+        <li><strong>Discover</strong> that there are no limits</li>
+      </ul>
+      <p class="motto">Inspire. Transform. Transcend.</p>
+    </div>
+  </section>
+
+  <section id="invitados" class="band band-deep">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Guests</h2>
+        <div class="scroller-btns">
+          <button class="round" id="gPrev" aria-label="Previous guests">‹</button>
+          <button class="round" id="gNext" aria-label="More guests">›</button>
+        </div>
+      </div>
+      <div class="gallery" id="gallery" tabindex="0" aria-label="Guest gallery"></div>
+    </div>
+  </section>
+
+  <section id="escucha" class="band">
+    <div class="wrap">
+      <div class="sec-head"><h2>Listen wherever you like</h2></div>
+      <p class="sub">Follow it in your app and each new episode arrives on Tuesday morning.</p>
+      <div class="platforms" id="platforms"></div>
+    </div>
+  </section>
+
+  <section id="propon" class="band band-soft">
+    <div class="wrap form-in">
+      <div>
+        <h2>Do you know an inspiring story?</h2>
+        <p>Tell us about someone whose life could help others. It can be your own story or the story of someone close to you.</p>
+      </div>
+      <form id="proposal" class="form" novalidate>
+        <label>Your name<input id="fName" name="nombre" required autocomplete="name"></label>
+        <label>Your email<input id="fEmail" name="correo" type="email" required autocomplete="email"></label>
+        <label>Who would you suggest?<input id="fGuest" name="invitado" required></label>
+        <label>Their story in a few lines<textarea id="fStory" name="historia" rows="5" required></textarea></label>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary" type="submit">Send suggestion</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="episodios" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>All episodes</h2>
+        <p class="sub" id="listNote"></p>
+      </div>
+      <div class="tools">
+        <label class="search">
+          <span class="sr">Search episodes</span>
+          <input id="q" type="search" placeholder="Search by guest, topic or word (in Spanish)" autocomplete="off">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+      </div>
+      <ol class="list" id="list"></ol>
+      <p class="empty" id="empty" hidden>No episodes match that search.</p>
+      <p class="archive">You can also listen to every episode on <a id="archiveLink" href="https://open.spotify.com/show/1D9AhQcRqoYI89y58ZL7g2" target="_blank" rel="noopener">Spotify</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span id="year">2026</span> Jessica Garza · Efecto Inspiración</p>
+    <p class="social"><a href="https://www.instagram.com/efectoinspiracion" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1AVufC6Ne5/" target="_blank" rel="noopener">Facebook</a></p>
+    <p><a href="../podcast/">Podcast</a> · <a href="../libros/">Books</a> · <a href="../empresa/">Business</a> · <a href="../jessica/">About Jessica</a></p>
+  </div>
+</footer>
+
+<div class="player" id="player" hidden>
+  <div class="wrap player-in">
+    <img id="pImg" alt="" width="52" height="52">
+    <div class="p-info">
+      <p class="p-title" id="pTitle"></p>
+      <div class="p-bar">
+        <span id="pCur">0:00</span>
+        <input id="pSeek" type="range" min="0" max="100" step="1" value="0" aria-label="Move through the episode">
+        <span id="pDur">0:00</span>
+      </div>
+    </div>
+    <div class="p-ctl">
+      <button class="round" id="pBack" aria-label="Back 15 seconds">−15</button>
+      <button class="round play" id="pPlay" aria-label="Play">▶</button>
+      <button class="round" id="pFwd" aria-label="Forward 30 seconds">+30</button>
+      <button class="speed" id="pRate" aria-label="Speed">1×</button>
+    </div>
+  </div>
+  <p class="p-err" id="pErr" hidden></p>
+  <audio id="audio" preload="none"></audio>
+</div>
+
+<script src="../../config.js?v=12"></script>
+<script src="../../site.js?v=13"></script>
+<script>window.SITE_ROOT="../../";</script>
+<script src="../../app.js?v=10"></script>
+</body>
+</html>

@@ -420,3 +420,11 @@ button{font:inherit;cursor:pointer}
 .area.area-empresa::after{background:linear-gradient(to top,rgba(15,18,48,.96) 0%,rgba(15,18,48,.75) 34%,rgba(15,18,48,0) 62%)}
 .area-empresa .area-tag{background:rgba(209,165,119,.22);color:#f1d9bd}
 .area-empresa em{color:#d1a577}
+/* Selector de idioma ES / EN */
+.nav{order:2}
+.lang-switch{order:3;display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;font-weight:700;font-size:13px;flex:none}
+.lang-switch a,.lang-switch span{display:flex;align-items:center;min-height:34px;padding:0 11px;border-radius:999px;text-decoration:none;color:var(--ink);line-height:1}
+.lang-switch a:hover{background:var(--soft)}
+.lang-switch span[aria-current]{background:var(--soft);color:var(--accent)}
+.menu-btn{order:4}
+@media (max-width:420px){.top-in{gap:8px}.lang-switch a,.lang-switch span{padding:0 8px}.menu-btn{padding:10px 12px}}

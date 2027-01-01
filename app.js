@@ -2,6 +2,8 @@
 {
 const CFG = window.SITE_CONFIG || {};
 const ROOT = window.SITE_ROOT || "";
+const EN = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+const tr = (es, en) => (EN ? en : es);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = {
@@ -11,17 +13,18 @@ const store = {
 
 /* Temas: se asignan por palabras clave del título y la descripción. */
 const TOPICS = [
-  { id: "duelo", label: "Duelo y pérdida", words: ["duelo", "perdida", "perdio", "perdi ", "fallec", "muerte", "suicidio", "ausencia", "partida"] },
-  { id: "salud", label: "Salud", words: ["cancer", "diagnostic", "enfermedad", "trasplante", "alzheimer", "demencia", "linfoma", "tumor", "osteosarcoma", "sintomas", "gluten"] },
-  { id: "discapacidad", label: "Discapacidad", words: ["lesion medular", "paralisis", "espina bifida", "movilidad", "caminar", "neurologic", "discapacidad"] },
-  { id: "familia", label: "Maternidad y familia", words: ["maternidad", "mama ", "papa ", "papas ", "hijo ", "hija ", "hijos ", "infertilidad", "embarazo"] },
-  { id: "adopcion", label: "Adopción", words: ["adopcion", "adoptad"] },
-  { id: "fe", label: "Fe", words: ["fe ", "dios ", "espiritual", "oracion"] },
-  { id: "proposito", label: "Propósito y servicio", words: ["proposito", "servicio", "vocacion", "emprend", "fundador", "fundadora", "mision ", "lider", "legado", "transformar vidas"] },
-  { id: "deporte", label: "Deporte", words: ["deporte", "tenis", "futbol", "clavados", "everest", "medalla", "atleta", "maraton"] },
-  { id: "crecimiento", label: "Crecimiento personal", words: ["esencia", "libertad", "reinvent", "exito", "carrera", "sueno", "agradar", "tranquilidad", "responsabilidad", "privilegio", "redescubr"] },
-  { id: "adicciones", label: "Adicciones", words: ["alcohol", "sobriedad", "adiccion", "droga"] },
+  { id: "duelo", label: "Duelo y pérdida", en: "Grief and loss", words: ["duelo", "perdida", "perdio", "perdi ", "fallec", "muerte", "suicidio", "ausencia", "partida"] },
+  { id: "salud", label: "Salud", en: "Health", words: ["cancer", "diagnostic", "enfermedad", "trasplante", "alzheimer", "demencia", "linfoma", "tumor", "osteosarcoma", "sintomas", "gluten"] },
+  { id: "discapacidad", label: "Discapacidad", en: "Disability", words: ["lesion medular", "paralisis", "espina bifida", "movilidad", "caminar", "neurologic", "discapacidad"] },
+  { id: "familia", label: "Maternidad y familia", en: "Motherhood and family", words: ["maternidad", "mama ", "papa ", "papas ", "hijo ", "hija ", "hijos ", "infertilidad", "embarazo"] },
+  { id: "adopcion", label: "Adopción", en: "Adoption", words: ["adopcion", "adoptad"] },
+  { id: "fe", label: "Fe", en: "Faith", words: ["fe ", "dios ", "espiritual", "oracion"] },
+  { id: "proposito", label: "Propósito y servicio", en: "Purpose and service", words: ["proposito", "servicio", "vocacion", "emprend", "fundador", "fundadora", "mision ", "lider", "legado", "transformar vidas"] },
+  { id: "deporte", label: "Deporte", en: "Sports", words: ["deporte", "tenis", "futbol", "clavados", "everest", "medalla", "atleta", "maraton"] },
+  { id: "crecimiento", label: "Crecimiento personal", en: "Personal growth", words: ["esencia", "libertad", "reinvent", "exito", "carrera", "sueno", "agradar", "tranquilidad", "responsabilidad", "privilegio", "redescubr"] },
+  { id: "adicciones", label: "Adicciones", en: "Addiction", words: ["alcohol", "sobriedad", "adiccion", "droga"] },
 ];
+const tlabel = (t) => (EN && t.en) || t.label;
 const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const topicsFor = (ep) => {
   const t = " " + norm(ep.title + " " + ep.summary).replace(/[^a-z0-9]+/g, " ") + " ";
@@ -31,7 +34,7 @@ const topicsFor = (ep) => {
 /* Fechas y duraciones */
 const fmtDate = (iso) => {
   if (!iso) return "";
-  try { return new Date(iso).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Monterrey" }); }
+  try { return new Date(iso).toLocaleDateString(EN ? "en-US" : "es-MX", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Monterrey" }); }
   catch { return iso.slice(0, 10); }
 };
 const fmtDur = (s) => {
@@ -126,32 +129,32 @@ let query = "";
 
 function cardHTML(ep) {
   return `<article class="card">
-    <div class="art">${art(ep, ep.guest)}<button class="playbtn" data-play="${ep.id}" aria-label="Escuchar ${esc(ep.title)}">▶</button></div>
+    <div class="art">${art(ep, ep.guest)}<button class="playbtn" data-play="${ep.id}" aria-label="${tr("Escuchar", "Listen to")} ${esc(ep.title)}">▶</button></div>
     <div class="body">
       <h3>${esc(ep.theme)}</h3>
       ${ep.guest ? `<div class="guest">${esc(ep.guest)}</div>` : ""}
-      <div class="meta">${ep.number ? `Episodio ${esc(ep.number)} · ` : ""}${fmtDate(ep.date)} · ${fmtDur(ep.duration)}</div>
+      <div class="meta">${ep.number ? `${tr("Episodio", "Episode")} ${esc(ep.number)} · ` : ""}${fmtDate(ep.date)} · ${fmtDur(ep.duration)}</div>
     </div>
   </article>`;
 }
 
 function renderLatest(ep) {
   $("latest").innerHTML = `
-    <div class="art">${art(ep, ep.guest)}<span class="badge">Nuevo episodio</span></div>
+    <div class="art">${art(ep, ep.guest)}<span class="badge">${tr("Nuevo episodio", "New episode")}</span></div>
     <div class="body">
       <h3>${esc(ep.theme)}</h3>
-      ${ep.guest ? `<div class="guest">con ${esc(ep.guest)}</div>` : ""}
+      ${ep.guest ? `<div class="guest">${tr("con", "with")} ${esc(ep.guest)}</div>` : ""}
       <p class="desc">${esc(ep.summary)}</p>
-      <p class="meta">${ep.number ? `Episodio ${esc(ep.number)} · ` : ""}${fmtDate(ep.date)} · ${fmtDur(ep.duration)}</p>
-      <button class="btn btn-primary" data-play="${ep.id}">▶ Escuchar ahora</button>
+      <p class="meta">${ep.number ? `${tr("Episodio", "Episode")} ${esc(ep.number)} · ` : ""}${fmtDate(ep.date)} · ${fmtDur(ep.duration)}</p>
+      <button class="btn btn-primary" data-play="${ep.id}">▶ ${tr("Escuchar ahora", "Listen now")}</button>
     </div>`;
 }
 
 function renderChips() {
   const counts = Object.fromEntries(TOPICS.map((t) => [t.id, 0]));
   DATA.episodes.forEach((e) => e.topics.forEach((t) => counts[t]++));
-  const list = [{ id: "todos", label: "Todos", n: DATA.episodes.length }, ...TOPICS.filter((t) => counts[t.id]).map((t) => ({ ...t, n: counts[t.id] }))];
-  $("chips").innerHTML = list.map((t) => `<button class="chip" data-topic="${t.id}" aria-pressed="${t.id === active}">${esc(t.label)}<small>${t.n}</small></button>`).join("");
+  const list = [{ id: "todos", label: tr("Todos", "All"), n: DATA.episodes.length }, ...TOPICS.filter((t) => counts[t.id]).map((t) => ({ ...t, n: counts[t.id] }))];
+  $("chips").innerHTML = list.map((t) => `<button class="chip" data-topic="${t.id}" aria-pressed="${t.id === active}">${esc(tlabel(t))}<small>${t.n}</small></button>`).join("");
 }
 
 function renderList() {
@@ -159,7 +162,7 @@ function renderList() {
   const items = DATA.episodes.filter((e) =>
     (active === "todos" || e.topics.includes(active)) &&
     (!q || norm(`${e.title} ${e.summary} ${e.number ?? ""}`).includes(q)));
-  const label = Object.fromEntries(TOPICS.map((t) => [t.id, t.label]));
+  const label = Object.fromEntries(TOPICS.map((t) => [t.id, tlabel(t)]));
   $("list").innerHTML = items.map((ep) => `<li class="row" id="ep-${ep.id}">
       <div class="art">${art(ep)}</div>
       <div>
@@ -170,7 +173,7 @@ function renderList() {
       </div>
       <div class="side">
         <span class="meta">${ep.number ? `Ep. ${esc(ep.number)} · ` : ""}${fmtDate(ep.date)}<br>${fmtDur(ep.duration)}</span>
-        <button class="playbtn" data-play="${ep.id}" aria-label="Escuchar ${esc(ep.title)}">▶</button>
+        <button class="playbtn" data-play="${ep.id}" aria-label="${tr("Escuchar", "Listen to")} ${esc(ep.title)}">▶</button>
       </div>
     </li>`).join("");
   $("empty").hidden = items.length > 0;
@@ -212,7 +215,7 @@ function renderPlatforms() {
   $("platforms").innerHTML = P.map(([k, name, color]) => `
     <a class="platform" href="${esc(href[k])}" target="_blank" rel="noopener">
       <i style="background:${color}">${icon(k)}</i>
-      <span>${name}<small>${k === "rss" ? "Para cualquier app de podcasts" : (k === "instagram" || k === "facebook") ? "Síguelo" : "Escúchalo ahí"}</small></span>
+      <span>${name}<small>${k === "rss" ? tr("Para cualquier app de podcasts", "For any podcast app") : (k === "instagram" || k === "facebook") ? tr("Síguelo", "Follow") : tr("Escúchalo ahí", "Listen there")}</small></span>
     </a>`).join("");
   if (L.spotify) $("archiveLink").href = L.spotify;
 }
@@ -247,7 +250,7 @@ function play(number, autoplay = true) {
   if (autoplay) audio.play().catch(() => showErr());
 }
 function showErr() {
-  $("pErr").textContent = "No pude reproducir este episodio aquí. Puedes escucharlo en Spotify o en tu app de podcasts.";
+  $("pErr").textContent = tr("No pude reproducir este episodio aquí. Puedes escucharlo en Spotify o en tu app de podcasts.", "This episode couldn't play here. You can listen to it on Spotify or in your podcast app.");
   $("pErr").hidden = false;
   setPlayIcon();
 }
@@ -258,7 +261,7 @@ function markNow() {
 function setPlayIcon() {
   const playing = !audio.paused;
   $("pPlay").textContent = playing ? "❚❚" : "▶";
-  $("pPlay").setAttribute("aria-label", playing ? "Pausar" : "Reproducir");
+  $("pPlay").setAttribute("aria-label", playing ? tr("Pausar", "Pause") : tr("Reproducir", "Play"));
 }
 audio.addEventListener("loadedmetadata", () => {
   if (+audio.dataset.resume) audio.currentTime = +audio.dataset.resume;
@@ -281,7 +284,7 @@ const RATES = [1, 1.25, 1.5, 2];
 $("pRate").addEventListener("click", () => {
   const next = RATES[(RATES.indexOf(audio.playbackRate) + 1) % RATES.length] || 1;
   audio.playbackRate = next;
-  $("pRate").textContent = String(next).replace(".", ",") + "×";
+  $("pRate").textContent = (EN ? String(next) : String(next).replace(".", ",")) + "×";
 });
 
 /* ---------- Eventos de la página ---------- */
@@ -300,7 +303,7 @@ $("gallery").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") sl
 /* ---------- Formulario ---------- */
 $("proposal").addEventListener("submit", (e) => {
   e.preventDefault();
-  window.sendForm(e.target, "Propuesta de invitado · Efecto Inspiración", $("formMsg"));
+  window.sendForm(e.target, tr("Propuesta de invitado · Efecto Inspiración", "[EN] Guest suggestion · Efecto Inspiración"), $("formMsg"));
 });
 
 /* ---------- Arranque ---------- */
@@ -315,14 +318,14 @@ loadEpisodes().then((data) => {
   const historias = Math.max(0, eps.length - (Number(CFG.episodiosEspeciales) || 0));
   $("epCount").textContent = `${historias}`;
   if ($("epCount2")) $("epCount2").textContent = `${historias}`;
-  $("listNote").textContent = `Los ${eps.length} episodios, con su audio aquí mismo.`;
+  $("listNote").textContent = tr(`Los ${eps.length} episodios, con su audio aquí mismo.`, `All ${eps.length} episodes, in Spanish, with audio right here.`);
   renderChips();
   renderList();
   renderGallery();
   const m = location.hash.match(/^#ep-(x?\d+)$/);
   if (m) { play(m[1], false); $("ep-" + m[1])?.scrollIntoView({ block: "center" }); }
 }).catch(() => {
-  $("latest").innerHTML = `<div class="latest-skel">No pude cargar los episodios ahorita. Puedes escucharlos en <a href="${esc(CFG.links?.spotify || "#escucha")}">Spotify</a>.</div>`;
+  $("latest").innerHTML = `<div class="latest-skel">${tr("No pude cargar los episodios ahorita. Puedes escucharlos en", "The episodes couldn't load right now. You can listen on")} <a href="${esc(CFG.links?.spotify || "#escucha")}">Spotify</a>.</div>`;
 });
 renderPlatforms();
 }

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efecto Inspiración · Jessica Garza</title>
+<meta name="claude:search" content="English version of the site of a brand of inspiring stories, with a podcast, books and a section for organizations. Home page with cards for each area and its creator's text on why it exists. Purple and aqua design.">
+<meta name="description" content="Efecto Inspiración by Jessica Garza: the podcast, the books and Efecto Inspiración Empresa.">
+<link rel="canonical" href="https://efectoinspiracion.com/en/">
+<link rel="alternate" hreflang="es" href="https://efectoinspiracion.com/">
+<link rel="alternate" hreflang="en" href="https://efectoinspiracion.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://efectoinspiracion.com/">
+<meta property="og:url" content="https://efectoinspiracion.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Efecto Inspiración">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Efecto Inspiración · Jessica Garza">
+<meta property="og:description" content="Efecto Inspiración by Jessica Garza: the podcast, the books and Efecto Inspiración Empresa.">
+<meta property="og:image" content="https://media.rss.com/efecto-inspiracion/podcast_cover.jpg">
+<link rel="icon" href="../assets/logo.jpg">
+<link rel="alternate" type="application/rss+xml" title="Efecto Inspiración" href="https://media.rss.com/efecto-inspiracion/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=25">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand brand-both" href="./"><img src="../assets/logo.jpg" alt="" width="40" height="40"><img class="brand-emp" src="../assets/logo-empresa.svg" alt="" width="551" height="163"><span class="sr">Efecto Inspiración</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav">
+      <a href="./" aria-current="page">Home</a>
+      <a href="podcast/">Podcast</a>
+      <a href="libros/">Books</a>
+      <a href="empresa/">Business</a>
+      <a href="jessica/">About Jessica</a>
+    </nav>
+    <div class="lang-switch" role="navigation" aria-label="Language"><a href="/" hreflang="es" lang="es">ES</a><span aria-current="true">EN</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="cover">
+    <!-- Video de fondo (sin sonido, en loop). Para cambiarlo, reemplaza assets/video/portada.mp4 (computadora), portada-movil.mp4 (celular) y portada.jpg. -->
+    <video class="cover-bg" id="coverVideo" autoplay muted loop playsinline preload="auto" poster="../assets/video/portada.jpg?v=2" aria-hidden="true">
+      <source src="../assets/video/portada.mp4?v=2" type="video/mp4" media="(min-width: 761px)">
+      <source src="../assets/video/portada-movil.mp4?v=2" type="video/mp4">
+    </video>
+    <div class="cover-shade" aria-hidden="true"></div>
+    <div class="wrap cover-in">
+      <p class="cover-kicker">Efecto Inspiración · Jessica Garza</p>
+      <h1>Stories that leave a mark</h1>
+      <p class="cover-motto">Inspire · Transform · Transcend</p>
+      <div class="hero-actions">
+        <button class="btn btn-light" type="button" id="playFull">▶ Watch the full video</button>
+        <a class="btn btn-ghost" href="#explora">Explore</a>
+      </div>
+    </div>
+    <a class="cover-down" href="#explora" aria-label="Go to Explore Efecto Inspiración">↓</a>
+  </section>
+
+  <!-- Video completo con sonido, desde YouTube. Para cambiarlo, pon el id del video en data-yt. -->
+  <dialog class="vmodal" id="videoModal" aria-label="Efecto Inspiración video" data-yt="bRNwqvia4Kc">
+    <button class="vmodal-close" type="button" id="closeFull" aria-label="Close video">×</button>
+    <div class="vmodal-frame" id="fullVideo"></div>
+  </dialog>
+
+  <section id="explora" class="band">
+    <div class="wrap">
+      <div class="sec-head"><h2>Explore Efecto Inspiración</h2></div>
+      <div class="areas">
+        <a class="area area-podcast" href="podcast/">
+          <img class="area-bg" src="../assets/area-podcast.webp?v=2" alt="" loading="lazy" width="720" height="760">
+          <span class="area-tag">Podcast</span>
+          <strong>Stories that leave a mark</strong>
+          <span>More than 350 conversations in Spanish, with a new episode every Tuesday. Listen right here.</span>
+          <em>Go to the podcast</em>
+        </a>
+        <a class="area area-libros" href="libros/">
+          <img class="area-bg" src="../assets/area-libros.webp?v=2" alt="" loading="lazy" width="720" height="760">
+          <span class="area-tag">Books</span>
+          <strong>Jessica's books</strong>
+          <span>«Efecto Inspiración. El poder de tu historia» and «¡Atrévete!».</span>
+          <em>See the books</em>
+        </a>
+        <a class="area area-empresa" href="empresa/">
+          <img class="area-bg area-logo" src="../assets/logo-empresa-claro.svg" alt="" loading="lazy" width="551" height="163">
+          <span class="area-tag">Business</span>
+          <strong>Efecto Inspiración Empresa</strong>
+          <span>A strategic communications firm: narratives that connect.</span>
+          <em>Learn more</em>
+        </a>
+        <a class="area area-jessica" href="jessica/">
+          <img src="../assets/jessica-microfono.jpg" alt="" loading="lazy" width="720" height="1079">
+          <span class="area-tag">About Jessica</span>
+          <strong>Jessica Garza</strong>
+          <span>Creator of Efecto Inspiración, author and speaker.</span>
+          <em>Meet her</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="por-que" class="band mission">
+    <div class="wrap">
+      <div class="mission-in">
+        <div class="quote">
+          <h2>Why Efecto Inspiración exists</h2>
+          <blockquote>
+            <p>I am convinced that life is a journey more than a destination. It is a voyage that gives us the chance to dream and to land, to laugh and to cry, to sow and to reap. And it is on this journey that we come to see that we have a purpose, and that our story is a work of art full of shades and colors that make our existence unique.</p>
+            <p>As we build our own story, we discover that when we surround ourselves with virtuous people, we go further and with more vitality. Learning from others is like finding a shortcut on the road; it is taking the vitamin that revives us; it is finding something that inspires us.</p>
+            <p>This is the idea behind Efecto Inspiración. It began as a podcast, a space for conversation with people whose actions have left a mark in many fields. Today it also lives in books, where those reflections become pages, and in Efecto Inspiración Empresa, where we help organizations discover and tell their own story with meaning.</p>
+            <p>Because we all have a powerful story, one that can inspire and transform the people around us. Inspire, transform, transcend: that is the effect we hope to leave on minds and hearts.</p>
+          </blockquote>
+          <p class="sign">Jessica Garza, creator and host</p>
+        </div>
+        <figure class="photo"><img src="../assets/jessica-retrato.jpg" alt="Jessica Garza" width="1000" height="673" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span id="year">2026</span> Jessica Garza · Efecto Inspiración</p>
+    <p class="social"><a href="https://www.instagram.com/efectoinspiracion" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1AVufC6Ne5/" target="_blank" rel="noopener">Facebook</a></p>
+    <p><a href="podcast/">Podcast</a> · <a href="libros/">Books</a> · <a href="empresa/">Business</a> · <a href="jessica/">About Jessica</a></p>
+  </div>
+</footer>
+
+<script src="../config.js?v=12"></script>
+<script src="../site.js?v=13"></script>
+<script>
+{
+  // Enlaces antiguos de la página única: llevarlos a la sección nueva
+  const h = location.hash;
+  const map = {"#episodios":"podcast/#episodios","#invitados":"podcast/#invitados","#escucha":"podcast/#escucha","#propon":"podcast/#propon","#podcast":"podcast/","#jessica":"jessica/","#libro":"libros/"};
+  if (map[h]) location.replace(map[h]);
+  else if (/^#ep-/.test(h)) location.replace("podcast/" + h);
+}
+</script>
+<script>
+{
+  const bg = document.getElementById("coverVideo");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { bg.removeAttribute("autoplay"); bg.pause(); }
+  const dlg = document.getElementById("videoModal"), box = document.getElementById("fullVideo");
+  const id = dlg.dataset.yt;
+  const stop = () => { box.innerHTML = ""; bg.play().catch(() => {}); };
+  document.getElementById("playFull").addEventListener("click", () => {
+    bg.pause();
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="Efecto Inspiración video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  });
+  document.getElementById("closeFull").addEventListener("click", () => dlg.close ? dlg.close() : (dlg.removeAttribute("open"), stop()));
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", stop);
+}
+</script>
+</body>
+</html>
