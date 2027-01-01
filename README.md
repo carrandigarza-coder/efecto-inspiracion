@@ -47,3 +47,9 @@ el inicio usa `hub.js`.
 2. Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
 3. Settings → Actions → General → Workflow permissions: *Read and write*.
 4. Corre la Action una vez a mano para generar `data/episodes.json` desde el feed.
+
+## Dominio
+El sitio vive en https://efectoinspiracion.com (archivo `CNAME`). DNS en Network Solutions:
+- 4 registros A en `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+- CNAME en `www`: carrandigarza-coder.github.io
+Cuando GitHub emita el certificado, activar "Enforce HTTPS" en Settings > Pages del repo.
