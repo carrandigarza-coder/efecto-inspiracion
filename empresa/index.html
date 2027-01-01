@@ -142,15 +142,15 @@
   </div>
 </footer>
 
-<script src="../config.js?v=11"></script>
-<script src="../site.js?v=11"></script>
+<script src="../config.js?v=12"></script>
+<script src="../site.js?v=12"></script>
 <script>
 {
   const wa = String((window.SITE_CONFIG || {}).empresaWhatsapp || "").replace(/\D/g, "");
   if (wa) document.getElementById("empContact").innerHTML = `<a class="btn emp-btn-ghost" href="https://wa.me/${wa}?text=${encodeURIComponent("Hola, me interesa saber más sobre Efecto Inspiración Empresa.")}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>`;
   document.getElementById("empForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    window.sendForm(e.target, "Contacto Empresa · Efecto Inspiración", document.getElementById("empMsg"));
+    window.sendForm(e.target, "Nuevo contacto desde Empresa · Efecto Inspiración", document.getElementById("empMsg"));
   });
 }
 </script>

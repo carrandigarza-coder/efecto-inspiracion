@@ -18,12 +18,12 @@ window.SITE_CONFIG = {
     facebook: "https://www.facebook.com/share/1AVufC6Ne5/",
   },
 
-  // Formularios del sitio ("Propón un invitado" en Podcast y "Contacto" en Empresa).
-  // Se envían solos con FormSubmit (formsubmit.co), sin mostrar el correo en la página.
-  // El primer envío hace que a Jessica le llegue un correo de FormSubmit para activarlo (una sola vez).
-  // Al activarlo, FormSubmit da un alias aleatorio: reemplaza aquí el correo por ese alias
-  // (https://formsubmit.co/ajax/ALIAS) para que el correo tampoco quede en el código.
-  formEndpoint: "https://formsubmit.co/ajax/jessica@efectoinspiracion.com",
+  // Formularios del sitio (Podcast, Empresa y Conferencias).
+  // Se envían solos con Web3Forms (web3forms.com) al correo de la cuenta de Web3Forms
+  // (jessica@efectoinspiracion.com), sin mostrar el correo en la página.
+  // La access key de Web3Forms está hecha para ir en el sitio; no es una contraseña.
+  formEndpoint: "https://api.web3forms.com/submit",
+  formAccessKey: "4db9e7d2-81cc-4e95-b9d7-8e095321cb76",
 
   // WhatsApp de Efecto Inspiración Empresa (opcional): solo números, con lada (528112345678).
   // Si se llena, aparece un botón de WhatsApp junto al formulario de Empresa.
