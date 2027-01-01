@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=18">
+<link rel="stylesheet" href="../styles.css?v=19">
 </head>
 <body>
 
@@ -56,6 +56,37 @@
     </div>
   </section>
 
+  <section id="conferencias" class="band band-deep conf">
+    <div class="wrap">
+      <!-- Fotos de conferencias: cuando lleguen, pon aquí las <img> y quita "hidden". -->
+      <div class="conf-photos" id="confPhotos" hidden></div>
+      <div class="conf-in">
+        <div>
+          <p class="kicker">Conferencias</p>
+          <h2>¿Te gustaría que Jessica dé una conferencia en tu organización?</h2>
+          <p>Jessica ha sido conferencista en eventos nacionales e internacionales. Con la experiencia de cientos de conversaciones en Efecto Inspiración, lleva al escenario historias que inspiran a la acción.</p>
+          <div class="conf-talk">
+            <span class="conf-tag">Conferencia principal</span>
+            <strong>El poder de tu historia</strong>
+            <p>Comparte título con su libro «Efecto Inspiración. El poder de tu historia», y parte de la misma idea: todos tenemos una historia poderosa, capaz de inspirar y transformar a quienes nos rodean.</p>
+          </div>
+          <a class="btn btn-light" href="#confForm">Solicitar una conferencia</a>
+        </div>
+        <form id="confForm" class="form conf-form" novalidate>
+          <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+          <label>Organización o evento<input name="organizacion" required autocomplete="organization"></label>
+          <label>Tu correo<input name="correo" type="email" required autocomplete="email"></label>
+          <label>Teléfono <span class="opt">(opcional)</span><input name="telefono" type="tel" autocomplete="tel"></label>
+          <label>Fecha y lugar tentativos <span class="opt">(opcional)</span><input name="fecha_lugar"></label>
+          <label>Cuéntanos del evento<textarea name="mensaje" rows="4" required></textarea></label>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+          <p class="form-msg" id="confMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section class="band band-soft">
     <div class="wrap">
       <div class="sec-head"><h2>Su trabajo</h2></div>
@@ -77,8 +108,14 @@
   </div>
 </footer>
 
-<script src="../config.js"></script>
-<script src="../site.js"></script>
+<script src="../config.js?v=10"></script>
+<script src="../site.js?v=10"></script>
+<script>
+document.getElementById("confForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  window.sendForm(e.target, "Solicitud de conferencia · Efecto Inspiración", document.getElementById("confMsg"));
+});
+</script>
 
 </body>
 </html>
