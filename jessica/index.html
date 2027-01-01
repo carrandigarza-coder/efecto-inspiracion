@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20">
+<link rel="stylesheet" href="../styles.css?v=21">
 </head>
 <body>
 
@@ -58,14 +58,19 @@
 
   <section id="conferencias" class="band band-deep conf">
     <div class="wrap">
-      <!-- Fotos de conferencias: cuando lleguen, pon aquí las <img> y quita "hidden". -->
-      <div class="conf-photos" id="confPhotos" hidden></div>
+      <div class="conf-photos">
+        <img class="cp-wide" src="../assets/conferencias/conf-auditorio.webp" alt="Jessica Garza dando una conferencia en un auditorio" width="1400" height="1050" loading="lazy">
+        <img class="cp-tall cp-top" src="../assets/conferencias/conf-escenario.webp" alt="Jessica Garza en el escenario durante una conferencia" width="826" height="1137" loading="lazy">
+        <video class="cp-tall" src="../assets/conferencias/conf-video.mp4" poster="../assets/conferencias/conf-video.webp" controls preload="none" playsinline width="540" height="960" aria-label="Video de Jessica Garza en una conferencia"></video>
+        <img class="cp-wide" src="../assets/conferencias/conf-entrevista.webp" alt="Jessica Garza conversando con micrófono en un evento" width="1400" height="934" loading="lazy">
+      </div>
       <div class="conf-in">
         <div>
           <p class="kicker">Conferencias</p>
           <h2>¿Te gustaría que Jessica dé una conferencia en tu organización?</h2>
           <p>Jessica ha sido conferencista en eventos nacionales e internacionales. Con la experiencia de cientos de conversaciones en Efecto Inspiración, lleva al escenario historias que inspiran a la acción.</p>
           <p>En su conferencia «El poder de tu historia» comparte la misma idea de su libro: todos tenemos una historia poderosa, capaz de inspirar y transformar a quienes nos rodean.</p>
+          <img class="conf-book" src="../assets/conferencias/conf-libro.webp" alt="Jessica Garza con su libro «Efecto Inspiración. El poder de tu historia»" width="1200" height="800" loading="lazy">
           <a class="btn btn-light conf-cta" href="#confForm">Solicitar una conferencia</a>
         </div>
         <form id="confForm" class="form conf-form" novalidate>
