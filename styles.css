@@ -428,3 +428,4 @@ button{font:inherit;cursor:pointer}
 .lang-switch span[aria-current]{background:var(--soft);color:var(--accent)}
 .menu-btn{order:4}
 @media (max-width:420px){.top-in{gap:8px}.lang-switch a,.lang-switch span{padding:0 8px}.menu-btn{padding:10px 12px}}
+@media (max-width:420px){.brand-both .brand-emp{height:30px}}

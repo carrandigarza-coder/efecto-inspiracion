@@ -213,7 +213,7 @@ PAGES = {
      '<p>She is the creator of the Efecto Inspiración podcast, a space for conversation that shares hundreds of testimonies with listeners in more than 40 countries.</p>'),
     ('<dt>Libros</dt><dd>«¡Atrévete!» y «Efecto Inspiración. El poder de tu historia»</dd>', '<dt>Books</dt><dd>«¡Atrévete!» and «Efecto Inspiración. El poder de tu historia»</dd>'),
     ('<dt>Reconocimientos</dt><dd>Honoring the Change Makers Award, Premio Estatal de la Juventud y Reconocimiento Borrego de Oro a la Trayectoria</dd>',
-     '<dt>Awards</dt><dd>Honoring the Change Makers Award, Premio Estatal de la Juventud (State Youth Award) and Reconocimiento Borrego de Oro a la Trayectoria (Golden Ram lifetime achievement award)</dd>'),
+     '<dt>Awards</dt><dd>Honoring the Change Makers Award, Premio Estatal de la Juventud (State Youth Award) and Reconocimiento Borrego de Oro a la Trayectoria</dd>'),
     ('<dt>Estudios</dt><dd>Lic. en Mercadotecnia por el Tecnológico de Monterrey y maestría en Dirección de Comunicación y Relaciones Públicas por la Escuela de Administración de Empresas de España, en conjunto con la Universidad de Barcelona</dd>',
      "<dt>Education</dt><dd>Bachelor's degree in Marketing from Tecnológico de Monterrey, and a master's degree in Communication Management and Public Relations from the Escuela de Administración de Empresas in Spain, together with the University of Barcelona</dd>"),
     ('alt="Jessica Garza dando una conferencia en un auditorio"', 'alt="Jessica Garza giving a talk in an auditorium"'),

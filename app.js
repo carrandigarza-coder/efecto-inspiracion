@@ -210,7 +210,7 @@ function renderPlatforms() {
     ["instagram", "Instagram", "#e4405f"],
     ["facebook", "Facebook", "#0866ff"],
   ].filter(([k]) => L[k]);
-  P.push(["rss", "Feed RSS", "#ee802f"]);
+  P.push(["rss", tr("Feed RSS", "RSS feed"), "#ee802f"]);
   const href = { ...L, rss: CFG.feedUrl };
   $("platforms").innerHTML = P.map(([k, name, color]) => `
     <a class="platform" href="${esc(href[k])}" target="_blank" rel="noopener">
